@@ -26,7 +26,18 @@ A wallet transaction and its pending receipt metadata commit together in Yugabyt
  
 1. Copy `.env.example` to `.env`.
 2. Replace `RUN_ID`, `ADMIN_TOKEN`, `S3_BUCKET`, and the MinIO credential placeholders. Never commit `.env`.
-3. Start MinIO and create the bucket using the commands in the lab tutorial (A1).
+3. Load the local variables for the AWS CLI, start MinIO, and create the private bucket:
+
+```bash
+set -a
+source .env
+set +a
+docker compose up -d minio
+docker compose ps minio
+aws s3api create-bucket --bucket "$S3_BUCKET" --endpoint-url "$S3_ENDPOINT_URL"
+```
+
+If the bucket already exists, keep using it. The MinIO console is at `http://localhost:9001`.
 4. Start one database node, the API, and one worker:
  
 ```bash
@@ -37,7 +48,7 @@ docker compose ps
 curl http://localhost:8000/health
 ```
  
-The health response must contain your own `RUN_ID`.
+The health response must contain your own `RUN_ID`. Compose binds the API, database, and MinIO ports to `127.0.0.1` so they are reachable from your machine but not exposed on other network interfaces.
  
 ## Final cluster setup
  
@@ -113,7 +124,7 @@ Keep these directories in your repository:
  
 - `evidence/`: run manifest, raw test output, SQL results, checksum comparisons, deployment identifiers, and failure experiment records.
 - `report/`: concise endterm summary or final report.
-- `slides/`: five endterm slides or 10–12 final slides.
+- `report/slides/`: five endterm slides or 10–12 final slides.
  
 Every final screenshot and report must be traceable to the same `RUN_ID` and Git commit. Do not invent successful writes during quorum loss or copy performance values from another run.
  
