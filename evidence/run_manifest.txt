@@ -1,0 +1,11 @@
+Project: Campus Wallet, Receipt Backup and Recovery
+RUN_ID: CWFB-YERKON-RUN01
+Timestamp: 2026-12-07T16:06:25Z
+Git commit before evidence commit: dddd149aa9bff9b32fda3dbdf372f563c15c3681
+Docker Compose: Docker Compose version v5.7.1
+File ID: f1a1f3fe-df52-4ad0-a650-0c7e3cb4914d
+SHA-256: e50528bf14783c360875874a1e444f043c233fd24d04ecf03de47a429cbbb2ea
+Backup verification: PASSED
+Original loss simulation: PASSED
+Restore verification: PASSED
+Integration test: 1 passed, 2 warnings
