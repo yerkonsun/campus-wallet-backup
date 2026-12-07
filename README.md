@@ -45,7 +45,7 @@ docker compose up -d yb1
 until docker compose exec yb1 postgres/bin/pg_isready -U yugabyte -h yb1; do sleep 2; done
 docker compose up --build -d api backup-worker-1
 docker compose ps
-curl http://localhost:8000/health
+curl http://localhost:8003/health
 ```
  
 The health response must contain your own `RUN_ID`. Compose binds the API, database, and MinIO ports to `127.0.0.1` so they are reachable from your machine but not exposed on other network interfaces.
@@ -106,7 +106,7 @@ The recovery test deletes only the original object in MinIO. Never delete the ba
 Set `SENDER_ID` and `RECEIVER_ID` to funded accounts with enough balance for every request. Use small transfers and unique idempotency keys:
  
 ```bash
-export API_URL=http://localhost:8000
+export API_URL=http://localhost:8003
 export SENDER_ID='your-sender-uuid'
 export RECEIVER_ID='your-receiver-uuid'
 export REQUEST_COUNT=50
@@ -130,7 +130,7 @@ Every final screenshot and report must be traceable to the same `RUN_ID` and Git
  
 ## Deployment summary
  
-Deploy the same Compose file from your final Git tag on your own machine with docker compose --profile cluster up -d --build and the settings from .env. The MinIO object store ships in the same Compose stack, so no extra services are needed; keep strong MinIO credentials in .env and never commit them. Everything stays local: the API listens on http://localhost:8000, MinIO on http://localhost:9000, and the database and workers communicate over the private Compose network.
+Deploy the same Compose file from your final Git tag on your own machine with docker compose --profile cluster up -d --build and the settings from .env. The MinIO object store ships in the same Compose stack, so no extra services are needed; keep strong MinIO credentials in .env and never commit them. Everything stays local: the API listens on http://localhost:8003, MinIO on http://localhost:9000, and the database and workers communicate over the private Compose network.
  
 Persistent Docker volumes are not backups. The three database containers on one host demonstrate container/process failure, not host-level high availability.
  
