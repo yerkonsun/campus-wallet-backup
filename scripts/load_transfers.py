@@ -5,7 +5,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 import httpx
  
-base = os.getenv("API_URL", "http://localhost:8000")
+base = os.getenv("API_URL", "http://localhost:8003")
 token = os.environ["ADMIN_TOKEN"]
 sender = os.environ["SENDER_ID"]
 receiver = os.environ["RECEIVER_ID"]
