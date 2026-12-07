@@ -1,0 +1,10 @@
+{
+  "run_id": "CWFB-YERKON-RUN01",
+  "file_id": "54fc5ddf-93ba-45d5-9792-0b1315724c8d",
+  "sha256": "e50528bf14783c360875874a1e444f043c233fd24d04ecf03de47a429cbbb2ea",
+  "file_status": "RESTORED",
+  "backup_job_status": "VERIFIED",
+  "attempts": 1,
+  "restore_status": "RESTORED",
+  "restored_key": "restored/CWFB-YERKON-RUN01/54fc5ddf-93ba-45d5-9792-0b1315724c8d/sample.txt"
+}

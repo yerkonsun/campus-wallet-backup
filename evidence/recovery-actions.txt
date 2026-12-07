@@ -1,0 +1,8 @@
+Recorded recovery exercise:
+- Backup job reached VERIFIED.
+- scripts/simulate_loss.py reported: Deleted original object for the recovery exercise.
+- POST /files/54fc5ddf-93ba-45d5-9792-0b1315724c8d/restore returned status RESTORED.
+- Restored object key: restored/CWFB-YERKON-RUN01/54fc5ddf-93ba-45d5-9792-0b1315724c8d/sample.txt
+- Integration test: 1 passed, 2 warnings in 2.55s.
+
+Source: terminal output supplied in the referenced Backup Recovery Assignment chat. No credentials or admin token are included.

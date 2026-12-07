@@ -1,0 +1,6 @@
+Recorded terminal output (shasum -a 256):
+e50528bf14783c360875874a1e444f043c233fd24d04ecf03de47a429cbbb2ea  sample.txt
+e50528bf14783c360875874a1e444f043c233fd24d04ecf03de47a429cbbb2ea  backup-check.txt
+e50528bf14783c360875874a1e444f043c233fd24d04ecf03de47a429cbbb2ea  restored-check.txt
+
+All three SHA-256 values matched. Output was provided in the referenced chat; this file is a transcription, not a new checksum run.
